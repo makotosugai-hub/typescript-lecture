@@ -1,22 +1,28 @@
-import { Mage } from "./mage";
-import { Warrior } from "./warrior";
-import { Enemy } from "./enemy";
+import { Mage } from "../src/characters/mage";
+import { Warrior } from "../src/characters/warrior";
+import { Archer } from "../src/characters/archer";
+import { Enemy } from "../src/characters/enemy";
 
 // const character = new Character("太郎", 200); // abstract class はインスタンス化出来ないのでエラーが出る
 
-const warrior = new Warrior("アーサー", 100, "エクスカリバー");
-warrior.showStatus();
-warrior.attack();
-
-const mage = new Mage("メディア", 80);
-mage.showStatus();
-mage.attack();
-
+const warrior = new Warrior("アーサー", 100, 20, "エクスカリバー");
+const mage = new Mage("メディア", 80, 15);
+const archer = new Archer("アリス", 90, 10, 5);
 const slime = new Enemy("スライム", 50, 50);
-slime.showStatus();
-slime.attack();
-slime.takeDamage(40);
-slime.showStatus();
-slime.attack();
+
+// warrior.showStatus();
+// warrior.attack(slime);
+
+// mage.showStatus();
+// mage.attack(slime);
+
+// archer.showStatus();
+// archer.attack(slime);
+
+// slime.showStatus();
+// slime.attack();
+// slime.takeDamage(40);
+// slime.showStatus();
+// slime.attack();
 
 // test2
