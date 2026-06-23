@@ -8,8 +8,19 @@ import { Enemy } from "../src/characters/enemy";
 const warrior = new Warrior("アーサー", 100, 20, "エクスカリバー");
 const mage = new Mage("メディア", 80, 15);
 const archer = new Archer("アリス", 90, 10, 5);
-const slime = new Enemy("スライム", 50, 50);
+const slime = new Enemy("スライム", 50, 30);
 
+warrior.showStatus();
+mage.showStatus();
+archer.showStatus();
+slime.showStatus();
+
+while (warrior.isDead() === false && slime.isDead() === false) {
+  warrior.attack(slime);
+  slime.attack(warrior);
+  slime.showStatus();
+  warrior.showStatus();
+}
 // warrior.showStatus();
 // warrior.attack(slime);
 
