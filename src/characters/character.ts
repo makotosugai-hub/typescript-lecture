@@ -19,7 +19,9 @@ export abstract class Character {
   showStatus() {
     console.log(`${this.name}: HP ${this.hp}`);
   }
-  attack(opponent: Character): void {}
+  attack(opponent: Character): void {
+    opponent.takeDamage(this.power);
+  }
 
   isDead(): boolean {
     if (this.hp <= 0) {
