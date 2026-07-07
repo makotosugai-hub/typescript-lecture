@@ -10,6 +10,9 @@ export abstract class Character {
     this.power = power;
     this.maxHp = hp;
   }
+  getName() {
+    return this.name;
+  }
   takeDamage(damage: number): void {
     this.hp -= damage;
     if (this.hp < 0) {

@@ -15,11 +15,19 @@ mage.showStatus();
 archer.showStatus();
 slime.showStatus();
 
-while (warrior.isDead() === false && slime.isDead() === false) {
+while (true) {
   warrior.attack(slime);
-  slime.attack(warrior);
   slime.showStatus();
+  if (slime.isDead()) {
+    console.log(`${slime.getName()}は倒れた！`);
+    break;
+  }
+  slime.attack(warrior);
   warrior.showStatus();
+  if (warrior.isDead()) {
+    console.log(`${warrior.getName()}は倒れた！`);
+    break;
+  }
 }
 // warrior.showStatus();
 // warrior.attack(slime);
