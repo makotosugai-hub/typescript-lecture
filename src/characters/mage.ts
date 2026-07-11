@@ -1,8 +1,8 @@
 import { Character } from "./character.ts";
 
 export class Mage extends Character {
-  constructor(name: string, hp: number, power: number) {
-    super(name, hp, power); // super() <- 継承元 (character) の constructor
+  constructor(name: string, hp: number, power: number, speed: number) {
+    super(name, hp, power, speed); // super() <- 継承元 (character) の constructor
   }
   override attack(opponent: Character): void {
     opponent.takeDamage(this.power);

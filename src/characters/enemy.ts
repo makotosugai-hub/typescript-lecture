@@ -1,8 +1,8 @@
 import { Character } from "./character";
 
 export class Enemy extends Character {
-  constructor(name: string, hp: number, power: number) {
-    super(name, hp, power);
+  constructor(name: string, hp: number, power: number, speed: number) {
+    super(name, hp, power, speed);
     // maxHPいらないかも　this.maxHp=hp
   }
 

@@ -5,43 +5,58 @@ import { Enemy } from "../src/characters/enemy";
 
 // const character = new Character("太郎", 200); // abstract class はインスタンス化出来ないのでエラーが出る
 
-const warrior = new Warrior("アーサー", 100, 20, "エクスカリバー");
-const mage = new Mage("メディア", 80, 15);
-const archer = new Archer("アリス", 90, 10, 5);
-const slime = new Enemy("スライム", 50, 30);
+const warrior = new Warrior("アーサー", 100, 20, 10, "エクスカリバー");
+const mage = new Mage("メディア", 80, 15, 15);
+const archer = new Archer("アリス", 90, 10, 30, 5);
+const slime = new Enemy("スライム", 100, 30, 20);
 
-warrior.showStatus();
-mage.showStatus();
-archer.showStatus();
-slime.showStatus();
+let teamArray = [warrior, mage, archer];
+let enemyArray = [slime];
+let allCharacters = [...teamArray, ...enemyArray];
+let battleEnd: boolean = false;
+
+console.log(`${enemyArray[0].getName()}が現れた！`);
+console.log("戦闘開始！");
+teamArray.forEach((character) => character.showStatus());
+enemyArray.forEach((enemy) => enemy.showStatus());
 
 while (true) {
-  warrior.attack(slime);
-  slime.showStatus();
-  if (slime.isDead()) {
-    console.log(`${slime.getName()}は倒れた！`);
-    break;
+  allCharacters.sort((a, b) => b.getspeed() - a.getspeed());
+  // speed順にソートする
+  for (const character of allCharacters) {
+    if (battleEnd) break;
+    let targets = teamArray.includes(character) ? enemyArray : teamArray;
+    let target = targets[Math.floor(Math.random() * targets.length)];
+    character.attack(target);
+    if (target.isDead()) {
+      console.log(`${target.getName()}は倒れた！`);
+      if (teamArray.includes(target)) {
+        teamArray = teamArray.filter((t) => t !== target);
+      } else {
+        enemyArray = enemyArray.filter((t) => t !== target);
+      }
+      allCharacters = [...teamArray, ...enemyArray];
+    }
+    if (enemyArray.length === 0) {
+      console.log("戦闘勝利！");
+      break;
+    } else if (teamArray.length === 0) {
+      console.log("戦闘敗北！");
+      break;
+    }
   }
-  slime.attack(warrior);
-  warrior.showStatus();
-  if (warrior.isDead()) {
-    console.log(`${warrior.getName()}は倒れた！`);
-    break;
-  }
+  if (battleEnd) break;
 }
-// warrior.showStatus();
+
 // warrior.attack(slime);
-
-// mage.showStatus();
-// mage.attack(slime);
-
-// archer.showStatus();
-// archer.attack(slime);
-
-// slime.showStatus();
-// slime.attack();
-// slime.takeDamage(40);
-// slime.showStatus();
-// slime.attack();
-
-// test2
+// slime.();
+// if (slime.isDead()) {
+//   console.log(`${slime.getName()}は倒れた！`);
+//   break;
+// }
+// slime.attack(warrior);
+// warrior.showStatus();
+// if (warrior.isDead()) {
+//   console.log(`${warrior.getName()}は倒れた！`);
+//   break;
+// }
