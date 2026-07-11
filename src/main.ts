@@ -21,13 +21,14 @@ teamArray.forEach((character) => character.showStatus());
 enemyArray.forEach((enemy) => enemy.showStatus());
 
 while (true) {
-  allCharacters.sort((a, b) => b.getspeed() - a.getspeed());
+  allCharacters.sort((a, b) => b.getSpeed() - a.getSpeed());
   // speed順にソートする
   for (const character of allCharacters) {
     if (battleEnd) break;
-    let targets = teamArray.includes(character) ? enemyArray : teamArray;
-    let target = targets[Math.floor(Math.random() * targets.length)];
+    const targets = teamArray.includes(character) ? enemyArray : teamArray;
+    const target = targets[Math.floor(Math.random() * targets.length)];
     character.attack(target);
+    console.log(`${target.getName()}の残りHP: ${target.getHp()}`);
     if (target.isDead()) {
       console.log(`${target.getName()}は倒れた！`);
       if (teamArray.includes(target)) {
@@ -37,11 +38,14 @@ while (true) {
       }
       allCharacters = [...teamArray, ...enemyArray];
     }
+    // ↑配列の再設定
     if (enemyArray.length === 0) {
       console.log("戦闘勝利！");
+      battleEnd = true;
       break;
     } else if (teamArray.length === 0) {
       console.log("戦闘敗北！");
+      battleEnd = true;
       break;
     }
   }
